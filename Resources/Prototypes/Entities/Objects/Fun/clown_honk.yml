@@ -1,0 +1,38 @@
+- type: entity
+  name: clown honkers
+  parent: BaseItem
+  id: ClownHonker
+  description: It goes honk honk! I think,
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/bikeHONKERS_test.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: /Audio/Items/bikehorn.ogg
+  - type: UseDelay
+    delay: 1
+  - type: StepTrigger
+    intersectRatio: 0.2
+  - type: Slippery
+    slipData:
+      launchForwardsMultiplier: 15
+  - type: CollisionWake
+    enabled: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.3,0.4,0.3"
+        layer:
+        - SlipLayer
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.3,0.4,0.3"
+        density: 10
+        mask:
+        - ItemMask

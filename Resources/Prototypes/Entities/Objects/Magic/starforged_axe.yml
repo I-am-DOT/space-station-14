@@ -1,0 +1,59 @@
+- type: entity
+  parent: BaseItem
+  id: BaseStarForged
+  name: Star forged
+  description: A very sharp axe blade upon a short star forged handle. It cuts through space as you swing it.
+  components:
+  - type: Tag
+    tags:
+    - ForceableFollow
+  - type: Tool
+    qualities:
+    - Slicing
+    - Sawing
+  - type: Physics
+    fixedRotation: true
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Slash: 2
+        Caustic: 4
+  - type: LandAtCursor
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 4
+        Caustic: 3
+        Cold: 2
+        Burn: 2
+  - type: PhysicalComposition
+  - type: StaticPrice
+    price: 22
+
+
+
+- type: entity
+  parent: BaseStarForged
+  id: StarforgedHatchet
+  name: Star forged Hatchet
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Hydroponics/hatchet.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Tools/Hydroponics/hatchet.rsi
+    storedSprite:
+      state: storage
+      sprite: Objects/Tools/Hydroponics/hatchet.rsi
