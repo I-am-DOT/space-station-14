@@ -11,9 +11,12 @@ public sealed partial class ForceFollowOnTriggerSystem : XOnTriggerSystem<ForceF
 
     protected override void OnTrigger(Entity<ForceFollowOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
-        if (args.User is not { } user)
+        if (args.User == null)
             return;
-        _followerSystem.StartFollowingEntity(target, args.User);
+
+        var user = args.User.Value;
+
+        _followerSystem.StartFollowingEntity(target, user);
         args.Handled = true;
     }
 }
